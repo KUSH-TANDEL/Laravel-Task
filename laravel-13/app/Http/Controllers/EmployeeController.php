@@ -22,7 +22,7 @@ class EmployeeController extends Controller
     }
 
     function show(){
-        $data = Employee::all();
+        $data = Employee::paginate(8);
         return view('show-employee', ["employees" => $data]);
 
     }
@@ -45,6 +45,19 @@ class EmployeeController extends Controller
         ]);
 
         return redirect("/show-employee");
+    }
+
+    function search(Request $req){
+        $keyword = $req->query('search-name');
+         if (empty($keyword)) {
+        return response()->json([
+            'message' => 'Please enter a search keyword'
+        ]);
+        }
+        $data = Employee::where('name', 'like', "%$keyword%")->get();
+        
+        return view('show-employee', ["employees" => $data]);
+
     }
 
 

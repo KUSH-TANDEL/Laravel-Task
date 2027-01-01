@@ -16,6 +16,11 @@
 </head>
 <body>
     <h1>Show Employees</h1>
+    <form action="search-employee" method="get">
+        @csrf
+        <input type="text" name="search-name" placeholder="Enter name">
+        <button>Search</button>
+    </form>
     <ul class="heading" >
         <li>Name</li>
         <li>Email</li>
@@ -33,5 +38,8 @@
         </li>
     </ul>
     @endforeach
+    <p>
+        {{ $employees->links() }}
+    </p>
 </body>
 </html>
